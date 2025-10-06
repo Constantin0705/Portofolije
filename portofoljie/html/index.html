@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Min Portoføljie</title>
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Link to external JavaScript file -->
+  <script src="../js/portofoljie.js" defer></script>
+</head>
+<body>
+  <!--Skip-link: mulighed for at spinge direkte til hovedindholdet-->
+  <a class="spring-til-indhold" href="#hovedindhold">Spring til indhold</a>
+
+  <!--Sticky header med navigation-->
+  <header id="top" class="sidehoved"  aria-label="Primær navigation">
+    <!-- .navigation styrer layoutet af navigationen -->
+    <nav class="navigation indholdsramme" aria-label="Hoved navigation">
+      <!-- Logo . link til hero sektion (#forside) samme side-->
+      <a class="logo" href="#forside" aria-label="Forside">MM Designer</a>
+
+      <!-- Menu knap til mobil visning -->
+      <button id="menu-toggle" 
+      class="menu-knap" 
+      type="button"
+      aria-expanded="false" 
+      aria-controls="menu"
+      >Menu</button>
+
+      <!-- Navigation hvor hidden menu vises når menu knap er aktiv -->
+      <ul id="menu" class="menu" >
+      <!-- en side , link til sektion på samme side -->
+        <li><a href="#om-mig">Om mig</a></li>
+        <li><a href="#projekter">Projekter</a></li>
+        <li><a href="#cv">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- Hovedindhold -->
+  <main id="hovedindhold" class="indholdsramme">
+    <!-- Hero sektion -->
+    <section id="forside" class="hero" aria-labelledby="forside-overskrift">
+      <h1 id="forside-overskrift" class="overskrift">Multimediedesigner studerende</h1>
+      <p class="indledning">Tilgængelige, responsive og brugervenlige digitale oplevelser.</p>
+      <p>
+        <a class="knap" href="#om-mig">Læs mere om mig</a>
+        <a class="knap" href="#projekter">Se mine projekter</a>
+        <a class="knap knap-sekundær" href="#cv">Se mit CV</a>
+      </p>
+    </section>
+
+    <!-- Om mig sektion -->
+    <section id="om-mig" class="om-mig" aria-labelledby="om-mig-overskrift">
+      <h2 id="om-mig-overskrift" >Om mig</h2>
+      <!-- billede-->
+       <div class="om-mig__layout">
+        <!--Billede til venstre-->
+        <figure class="om-mig__media">
+          <img
+          class="portræt" 
+          src="../img/Constantin _Duntu.jpeg" alt="Billede af Constantin Duntu - Multimediedesigner studerende"
+          loading="lazy" decoding="async" width="640" height="800">
+          <figcaption class="sr-only">Billede af Constantin Duntu - Multimediedesigner studerende</figcaption>
+         
+        </figure>
+        <!-- Tekst til højre-->
+         <article class="om-mig__indhold kort" >
+          <div class="kort-krop">
+            <p>Jeg studerer Multimediedesign på <strong>IBA Erhvervsakademi Kolding</strong> og arbejder ved siden af studielivet som <strong>tolk</strong>.
+            Jeg er ved at specialisere mig i UX/UI design og webudvikling, hvor man lære at arbejde OOUX-orienteret, lave brugerrejser og prototyper i Figma, samt at bygge 
+            uden frameworks i <strong>HTML, SCSS OG JavaScript</strong>.</p>
+            <p> Jeg har to børn i 7/7 ordning og to labradorhunde- det har skærpet min planlægning, struktur og evne til at navigere i komplekse situationer.
+              Jeg søger <strong> en praktikplads</strong>, hvor jeg kan bidrage med min viden inden for Multimediedesign samt lære mere og udvikle mine færdigheder.
+            </p>
+            <p>
+      Takket være studiet på IBA Erhvervsakademi Kolding har jeg også arbejdet med
+      <strong>WordPress</strong> og med <strong>Adobe-programmer</strong> (bl.a. Photoshop, Illustrator og XD).
+      Jeg har stor interesse for at arbejde videre med Adobe-værktøjer og visuel formidling.
+      På skolen er vi desuden i gang med <strong>AI</strong> – hvordan man bruger det ansvarligt i design- og
+      skriveprocesser, herunder regler om ophavsret, dataetik og korrekt kildeangivelse.
+    </p>
+          </div>
+</article>
+       </div>
+      
+      
+    </section>
+
+    <!-- Projekter sektion -->
+    <section id="projekter"  aria-labelledby="projekter-overskrift">
+      <h2 id="projekter-overskrift">Udvalgte projekter</h2>
+      <div class="gitter">
+    <!--projekt 1-->
+        <article class="kort projekt" id="projekt1">
+          <img class="kort-billede" src="../img/case1billede1.jpg" alt="Case 1- hovedbillede" width="1200" height="675" loading="lazy" decoding="async">
+          
+          <div class="kort-krop">
+            <h3 class="kort-overskrift">Privatliv: Brugeren kan fjerne alle data, som lagres i browseren</h3>
+            
+    <!--Kort beskrivelse og læs mere knap/link-->
+            <p class="kort-beskrivelse">
+             Wellness-miniwebapp med mål og kostberegner; data gemmes kun midlertidigt i browseren og kan ryddes med “Slet oplysninger” for privatliv og kontrol.
+              <button class="link-knap læs-mere"
+              type="button"
+              aria-controls="projekt-1-udvidet"
+              aria-expanded="false">Læs mere</button>
+            </p>
+    <!--ekstra tekst-->
+          <div id="projekt-1-udvidet" class="tekst-udvidet" hidden>
+            <p>Fokus er brugerens kontrol over egne data. De oplysninger, der gemmes midlertidigt i browseren (fx i localStorage/sessionStorage), kan ryd­des med ét klik via knappen Slet oplysninger – både ved mål/”navn” på forsiden og i kostberegneren. Ingen persondata sendes til server; der bruges dataminimering, tydelige handlinger og statusbeskeder. Løsningen er responsiv og 
+              tilgængelig (labels, tastaturfokus), og understøtter principperne om privatliv og gennemsigtighed (GDPR)
+            </p>
+          <button class="link-knap læs-mere-luk"
+          type="button"
+          data-target="projekt-1-udvidet">Luk</button>
+          </div>
+          <!--knap til åbning af flere billeder  samt detaljieret projekt-->
+          <div>
+          <button class="knap knap-sekundær åbn-projekt"
+          type="button"
+          aria-controls="projekt-1-detaljer"
+          aria-expanded="false">Åbn projekt</button>
+          </div>
+
+          <!--pop op vindue flere billeder samt projekt beskrivelse-->
+          <section class="projekt-detaljer"
+          id="projekt-1-detaljer"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="projekt-1-titel"
+          hidden>
+           <div class="detalje-indhold">
+            <button class="luk-modal"type="button" aria-label="Luk">&times;</button>
+            <h3 id="projekt-1-titel">Privatliv: Brugeren kan fjerne alle data, som lagres i browseren</h3>
+
+            <!--ekstra billeder-->
+
+            <div class="galleri">
+              <img src="../img/case1billede2.jpg" alt="kost beregner" decoding="async" width="1200" height="675" >
+              <img src="../img/case1billede3.jpg" alt="kontakt formular" decoding="async" width="1200" height="675">
+            </div>
+
+            <div class="beskrivelse">
+              <p>Fokus er brugerens kontrol over egne data. De oplysninger, der gemmes midlertidigt i browseren (fx i localStorage/sessionStorage), kan ryd­des med ét klik via knappen Slet oplysninger – både ved mål/”navn” på forsiden og i kostberegneren. Ingen persondata sendes til server; der bruges dataminimering, tydelige handlinger og statusbeskeder. Løsningen er responsiv og tilgængelig
+                 (labels, tastaturfokus), og understøtter principperne om privatliv og gennemsigtighed (GDPR)</p>
+            </div>
+            <p class="luk-nederst">
+              <button class="knap knap-sekundær luk-modal" type="button">Luk</button></p>
+           </div>
+          </section>
+        </article>
+        <!--projekt2-->
+        <article class="kort projekt" id="projekt2"> 
+          <img class="kort-billede" src="../img/case2billede1.jpg" alt="Case 2- hovedbillede" width="1200" height="675" loading="lazy" decoding="async">
+          
+          <div class="kort-krop">
+            <h3 class="kort-overskrift"> One produkt landingsside</h3>
+            
+    <!--Kort beskrivelse og læs mere knap/link-->
+            <p class="kort-beskrivelse">
+              Nordisk, minimalistisk landingsside for Seierverks taske—visuelt fokus på materialer og håndværk, 
+              tydelige værdier og en købsrejse uden friktion!
+              <button class="link-knap læs-mere"
+              type="button"
+              aria-controls="projekt-2-udvidet"
+              aria-expanded="false">Læs mere</button>
+            </p>
+    <!--ekstra tekst-->
+          <div id="projekt-2-udvidet" class="tekst-udvidet" hidden>
+            <p>Projektet er gennemført efter Design Thinking: fra indsigt til test og læring. Målet er en minimalistisk, 
+              visuelt stærk og brugervenlig landingsside, der kommunikerer Seierverks kvalitet og bæredygtighed 
+              samt rammer en bevidst målgruppe.
+            </p>
+            <ul>
+  <li><strong>Empathize:</strong> Spørgeskema til målgruppen + konkurrentanalyse (Skydeskivemodellen).</li>
+  <li><strong>Define:</strong> Problemformulering, købstyper, kommunikationsbrief og klare brugermål; Porters Five Forces for markedsanalyse.</li>
+  <li><strong>Ideate:</strong> Brainstorm → moodboard og visuel identitet (typografi, farver, billedstil, materialefokus).</li>
+  <li><strong>Prototype:</strong> Wireframes og klikbar Figma-prototype med fokus på flow, CTA-knapper og storytelling.</li>
+  <li><strong>Test:</strong> 5-sekunders test brugt til at validere førsteindtryk, budskabsklarhed og CTA-synlighed.</li>
+  <li><strong>Konklusion:</strong> Nordisk ro, store produktbilleder, tydelig fortælling om kvalitet og bæredygtighed, enkel navigation og friktionsfri vej til køb.</li>
+</ul>
+          <button class="link-knap læs-mere-luk"
+          type="button"
+          data-target="projekt-2-udvidet">Luk</button>
+          </div>
+          <!--knap til åbning af flere billeder  samt detaljieret projekt-->
+          <div>
+          <button class="knap knap-sekundær åbn-projekt"
+          type="button"
+          aria-controls="projekt-2-detaljer"
+          aria-expanded="false">Åbn projekt</button>
+          </div>
+
+          <!--pop op vindue flere billeder samt projekt beskrivelse-->
+          <section class="projekt-detaljer"
+          id="projekt-2-detaljer"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="projekt-2-titel"
+          hidden>
+           <div class="detalje-indhold">
+            <button class="luk-modal"type="button" aria-label="Luk">&times;</button>
+            <h3 id="projekt-2-titel"> One produkt landingsside</h3>
+
+            <!--ekstra billeder-->
+
+            <div class="galleri">
+              <img src="../img/case2billede2.jpg" alt="kost beregner" decoding="async" width="1200" height="675">
+              <img src="../img/case2billede3.jpg" alt="kontakt formular" decoding="async" width="1200" height="675">
+            </div>
+
+            <div class="beskrivelse">
+              <p>Projektet er gennemført efter Design Thinking: fra indsigt til test og læring. Målet er en minimalistisk, 
+              visuelt stærk og brugervenlig landingsside, der kommunikerer Seierverks kvalitet og bæredygtighed 
+              samt rammer en bevidst målgruppe.
+            </p>
+            <ul>
+  <li><strong>Empathize:</strong> Spørgeskema til målgruppen + konkurrentanalyse (Skydeskivemodellen).</li>
+  <li><strong>Define:</strong> Problemformulering, købstyper, kommunikationsbrief og klare brugermål; Porters Five Forces for markedsanalyse.</li>
+  <li><strong>Ideate:</strong> Brainstorm → moodboard og visuel identitet (typografi, farver, billedstil, materialefokus).</li>
+  <li><strong>Prototype:</strong> Wireframes og klikbar Figma-prototype med fokus på flow, CTA-knapper og storytelling.</li>
+  <li><strong>Test:</strong> 5-sekunders test brugt til at validere førsteindtryk, budskabsklarhed og CTA-synlighed.</li>
+  <li><strong>Konklusion:</strong> Nordisk ro, store produktbilleder, tydelig fortælling om kvalitet og bæredygtighed, enkel navigation og friktionsfri vej til køb.</li>
+</ul>
+            </div>
+            <p class="luk-nederst">
+              <button class="knap knap-sekundær luk-modal" type="button" aria-label="Luk"> 
+                 Luk
+              </button>
+            </p>
+           </div>
+          </section>
+        </article>
+        
+        
+        </div>
+      
+    </section>
+
+    <!-- CV sektion -->
+    <section id="cv"  aria-labelledby="cv-overskrift">
+      <h2 id="cv-overskrift">CV</h2>
+
+      <p class="cv-knapper">
+        <a class="knap" href="../docs/CV_CONSTANTIN_DUNTU.pdf" download>
+      Download CV (PDF)
+    </a>
+    <a class="knap knap-sekundær" href="../docs/CV_CONSTANTIN_DUNTU.pdf" target="_blank" rel="noopener">
+      Åbn i ny fane
+    </a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="sidefod">
+    <div>© <span id="year">2023</span> Constantin Duntu</div>
+  </footer>
+  
+</body>
+</html>
+

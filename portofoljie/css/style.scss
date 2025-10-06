@@ -1,0 +1,373 @@
+/*tokens*/
+:root { 
+--clr-bg:#3b2f2f;   /*baggrund*/
+--clr-text:#f6f2ed; /* primærtekst*/
+--clr-panel:#2f2525; /*kort*/
+--clr-muted: #d8c3a5; /*sekundær tekst*/
+--clr-primary:#c49a6c; /*knapper og links*/
+--clr-primary-pressed: #a67f54; /*knapper og links ved hover*/
+--clr-border: #5a4632; /*kant*/
+
+--radius: 16px; /*runde hjørner*/
+--space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px;  /*afstand*/
+--container: 1100px; /*container maks bredde*/
+}
+/*SCSS -variabler*/
+$bp-mobile: 820px; 
+
+/*mixins*/
+@mixin card {
+  background: var(--clr-panel);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 6px 24px rgba(0, 0, 0, .15);
+ overflow: hidden;
+}
+@mixin focus-ring {
+    /*tilgængelighed*/
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 2px;
+}
+@mixin sr-only {
+    /*kun for skærmlæsere*/
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  
+}
+.sr-only { @include sr-only; }
+
+/*base*/
+* {
+  box-sizing: border-box;
+}
+*::before, *::after {
+  box-sizing: inherit; }
+  html { scroll-behavior: smooth;}
+  html, body {height: 100%;}
+
+body {
+  margin: 0;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/*ingen dækning af overskrifter ved anker-scroll*/
+section[id], header#top {
+  scroll-margin-top: 90px;
+}
+
+/*layoutcontainer som centerer indholdet*/
+.indholdsramme {
+  max-width: var(--container);
+  margin-inline:  auto;
+  padding-inline:  var(--space-4);
+}
+
+/*skip-link: direkte til hovedindhold*/
+.spring-til-indhold {
+  @include sr-only;
+  &:focus{ position: static;width: auto; padding: var(--space-2); background: #000; color: #fff;}
+}
+
+/*header samt navigation*/
+.sidehoved {
+ position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+ z-index: 100;
+ background: rgba(47, 37, 37, 0.95); /*semitransparent topbar*/
+    backdrop-filter: saturate(120%) blur(8px); /*sløringseffekt*/
+    border-bottom: 1px solid var(--clr-border);
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--space-3);
+
+}
+.logo {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--clr-text);
+  text-decoration: none;
+}
+.menu{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-6);
+    a{ color:var(--clr-muted); text-decoration: none; transition: color .2s;
+    &:hover, &[aria-current="page"] { color: var(--clr-text); }
+}
+}
+
+.menu-knap {display: none;}
+@media( max-width: $bp-mobile) {
+  .menu-knap {
+    display: inline-block;
+    background: none;
+    color: var(--clr-text);
+    border:1px solid var(--clr-border);
+    border-radius: 999px;
+    padding: 6px 10px; 
+    }
+    .menu{
+        display: none;
+        flex-direction: column;
+        gap: var(--space-2);}
+    .menu.is-open{ display: flex; }
+  }
+}
+body {
+    padding-top: 80px;
+}
+
+/*fælles for alle sektioner*/
+.knap{
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--clr-primary);
+    color: var(--clr-bg);
+    text-decoration: none;
+    border: none;
+    &:hover{ background: var(--clr-primary-pressed); }
+    &:focus{ @include focus-ring; }
+}
+.knap-sekundær{
+    background: transparent;
+    color: var(--clr-text);
+    border: 1px solid var(--clr-border);
+    
+}
+
+/*grid til projekter*/
+.gitter {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/*hero sektion*/
+.hero, .intro {
+    .overskrift{
+        font-size: clamp(2rem, 5vw, 3rem);
+        margin: var(--space-8) 0 var(--space-4);}
+.indledning {color:var(--clr-muted);}
+    }
+.hero .knap-sekundær {
+  background: var(--clr-primary);
+  color: var(--clr-bg);
+  border: none;
+}
+.hero .knap-sekundær:hover {
+  background: var(--clr-primary-pressed);
+}
+
+/*om mig sektion to koloner*/
+.om-mig {
+    &__layout {
+        display: grid;
+        gap: var(--space-6);
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        margin-block: var(--space-6);
+    }
+    &__media {
+        margin: 0;
+    }
+    &__indhold {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        max-width: 60ch;
+    }
+    .portræt {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: var(--radius);
+        border: 1px solid var(--clr-border);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 6px 24px rgba(0, 0, 0, .15);
+    }
+    @media (max-width: $bp-mobile) {
+        &__layout {
+            grid-template-columns: 1fr;
+        }
+    }
+}  
+
+/*projekter sektion*/
+.kort{ @include card; }
+.kort-billede {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9; object-fit: cover;
+    border-bottom: 1px solid var(--clr-border);
+}
+.kort-krop { padding: var(--space-4);}
+.kort-overskrift {
+    margin: 0 0 var(--space-2);
+    font-size: 1.25rem;
+}
+@media (hover: hover) {
+    .kort {
+        transition: transform .2s ease, box-shadow .2s ease;
+        will-change: transform;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+    }
+    .kort:hover { transform: translate(-4px); 
+        box-shadow: 0 10px 30px
+         rgba(0, 0, 0, 0.25);}
+}
+
+/*link-knap*/
+.link-knap{
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--clr-primary);
+     text-decoration: underline; 
+     cursor: pointer;
+     font: inherit;
+     &:hover {color: var(--clr-primary-pressed);}
+     &:focus { @include focus-ring;}
+
+}
+
+/*udvidet tekst*/
+.tekst-udvidet{
+    margin-top: var(--space-3);
+    color: var(--clr-muted);
+}
+
+/* vindue med projektet detaljer*/
+.projekt-detaljer[hidden] {display: none;}
+
+.projekt-detaljer{
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, .55);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(12px, 4vh, 32px);
+    overflow: auto;
+}
+
+/* indhold i vindue med projektet detaljer*/
+
+.detalje-indhold{
+    @include card;
+    width:min(92vw, 1000px);
+    max-height: none;
+    background: var(--clr-panel);
+
+    padding: clamp(16px, 3vw, 24px);
+    position: relative;
+    margin: auto;
+    overflow: visible;
+
+   
+    
+}
+/*luk-knap i modal*/
+
+
+
+
+.detalje-indhold > .luk-modal:not(.knap){
+position: absolute;
+top: 10px;
+right: 10px;
+background: transparent;
+border: 1px solid var(--clr-border);
+color: var(--clr-text);
+border-radius: 999px;
+width: 36px;
+height: 36px;
+line-height: 34px;
+text-align: center;
+cursor: pointer;
+}
+
+.detalje-indhold > .luk-modal:not(.knap):hover{
+    background: var(--clr-primary-pressed);
+    color: var(--clr-bg);
+    border-color: var(--clr-primary-pressed);
+}
+
+.detalje-indhold > .luk-modal:not(.knap):focus { @include focus-ring;}
+
+.luk-modal.knap {
+    position: static;
+    top: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+    line-height: normal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 600;
+    border-radius: var(--radius);
+    padding: 10px 16px;
+}
+
+.luk-nederst {
+    text-align: center;
+    margin-top: var();
+}
+/*galleri i modal*/
+.galleri{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-block: var(--space-4);
+    img{
+        display: block;
+        width: clamp(240px, 40vw, 480px);
+        max-width: 100%;
+        height: auto;
+       image-rendering: auto;
+       
+
+    }
+}
+
+/* tekst i modal*/
+.beskrivelse{color: var(--clr-muted);}
+
+/*scroll er låst på body*/
+body.modal.åbn{overflow: hidden;}
+
+.cv-knapper {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-block: var(--space-3);
+}
+
+/*footer*/
+.sidefod {
+    border-top: 1px solid var(--clr-border);
+    margin-top: var(--space-8);
+    padding: var(--space-6) 0;
+    color: var(--clr-muted);
+}
